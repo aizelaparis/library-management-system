@@ -1,0 +1,52 @@
+{% extends 'books/base.html' %}
+{% block title %}Available Books - LibraryHub{% endblock %}
+
+{% block content %}
+<div class="hero books">
+  <h1><i class="fas fa-book"></i> Available Books</h1>
+  <p class="muted"><i class="fas fa-info-circle"></i> {{ books.count }} books available</p>
+</div>
+
+<div class="grid">
+  {% if books %}
+    {% for book in books %}
+    <article class="card book-card">
+      
+      <h3 class="book-title">{{ book.title }}</h3>
+
+      <div class="book-meta">
+        <i class="fas fa-user"></i> {{ book.author }} • <span class="muted">ISBN {{ book.isbn }}</span>
+      </div>
+
+      <p class="muted">Published: {{ book.published_date|date:"M d, Y" }}</p>
+
+      <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        {% if book.available_copies > 0 %}
+        <div style="color:#059669;font-weight:800;">
+          <i class="fas fa-book"></i> {{ book.available_copies }} / {{ book.total_copies }}
+        </div>
+        {% else %}
+        <div style="color:#dc2626;font-weight:800;">
+          <i class="fas fa-book"></i> {{ book.available_copies }} / {{ book.total_copies }}
+        </div>
+        {% endif %}
+
+        <a href="{% url 'book_detail' book.pk %}" class="btn">
+          View Details <i class="fas fa-eye" style="margin-left:8px"></i>
+        </a>
+      </div>
+    </article>
+    {% endfor %}
+  {% else %}
+    <div class="card">
+      <h3>No books available</h3>
+      <p class="muted">There are no books in the library yet.</p>
+      {% if user.is_staff %}
+        <p style="margin-top:12px">
+          <a href="/admin/" class="btn ghost"><i class="fas fa-plus"></i> Add books in Admin</a>
+        </p>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
